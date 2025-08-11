@@ -1,0 +1,61 @@
+﻿@model BookVerse.ViewModels.BookFormViewModel
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+@{
+    ViewData["Title"] = "Create Book";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3" style="margin-top: 20px;">
+    <h2>@ViewData["Title"]</h2>
+</div>
+<hr />
+
+<div class="row">
+    <div class="col-sm-12 offset-lg-2 col-lg-8 offset-xl-3 col-xl-6">
+        <form asp-controller="Book" asp-action="Create" method="post">
+            <div class="row">
+                <div class="col-sm-6 mb-2">
+                    <label asp-for="Title" class="form-label-add-edit">Book Title</label>
+                    <input asp-for="Title" class="form-control" aria-required="true" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="col-sm-6 mb-2">
+                    <label asp-for="GenreId" class="form-label-add-edit">Select Genre</label>
+                    <select asp-for="GenreId" class="form-control" aria-required="true"
+                            asp-items="Model.Genres">
+                        <option value="">...</option>
+                    </select>
+                    <span asp-validation-for="GenreId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Description" class="form-label-add-edit">Description</label>
+                <textarea asp-for="Description" class="form-control" aria-required="true" rows="2"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="CoverImageUrl" class="form-label-add-edit">Cover Image URL</label>
+                <input asp-for="CoverImageUrl" class="form-control" aria-required="false" placeholder="Enter image URL (optional)" />
+                <span asp-validation-for="CoverImageUrl" class="text-danger"></span>
+            </div>
+
+            <div class="col-sm-6 mb-2">
+                <label asp-for="PublishedOn" class="form-label-add-edit">Published On</label>
+                <input asp-for="PublishedOn" class="form-control" type="date" aria-required="true" />
+                <span asp-validation-for="PublishedOn" class="text-danger"></span>
+            </div>
+
+            <div class="mb-2">
+                <button class="btn btn-warning btn-dark-text w-100 py-2 fw-bold rounded" type="submit">
+                    <i class="fas fa-save"></i> Save
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
